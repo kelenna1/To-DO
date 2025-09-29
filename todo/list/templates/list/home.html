@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophisticated To-Do List - Stay Organized</title>
+    <meta name="description" content="A beautifully designed to-do list app to manage tasks, set priorities, and track progress. Get started today!">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Enhanced design system */
+        :root {
+            --background: 240 25% 98%;
+            --foreground: 240 15% 8%;
+            --card: 0 0% 100%;
+            --card-foreground: 240 15% 8%;
+            --card-shadow: 240 25% 15% / 0.08;
+            --popover: 0 0% 100%;
+            --popover-foreground: 240 15% 8%;
+            --primary: 250 80% 60%;
+            --primary-foreground: 0 0% 100%;
+            --primary-glow: 250 100% 70%;
+            --secondary: 240 10% 96%;
+            --secondary-foreground: 240 15% 8%;
+            --muted: 240 8% 95%;
+            --muted-foreground: 240 8% 45%;
+            --accent: 280 85% 65%;
+            --accent-foreground: 0 0% 100%;
+            --success: 142 76% 36%;
+            --success-foreground: 0 0% 100%;
+            --warning: 38 92% 50%;
+            --warning-foreground: 0 0% 100%;
+            --destructive: 0 84% 60%;
+            --destructive-foreground: 0 0% 100%;
+            --border: 240 15% 88%;
+            --input: 240 15% 95%;
+            --ring: 250 80% 60%;
+            --radius: 0.75rem;
+            --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+            --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+            --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+            --shadow-elegant: 0 10px 30px -10px hsl(var(--card-shadow));
+            --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.2);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            background: var(--gradient-subtle);
+            color: hsl(var(--foreground));
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .bg-gradient-primary {
+            background: var(--gradient-primary);
+        }
+        
+        .bg-gradient-subtle {
+            background: var(--gradient-subtle);
+        }
+        
+        .text-gradient-primary {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .shadow-elegant {
+            box-shadow: var(--shadow-elegant);
+        }
+        
+        .card-gradient {
+            background: linear-gradient(135deg, hsl(var(--card)), hsl(var(--card) / 0.8));
+            backdrop-filter: blur(10px);
+            border: 1px solid hsl(var(--border) / 0.5);
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: hsl(var(--primary-foreground));
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: hsl(var(--foreground));
+            border: 1px solid hsl(var(--border));
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-outline:hover {
+            background: hsl(var(--muted));
+            transform: translateY(-1px);
+        }
+        
+        .input-field {
+            background: hsl(var(--background) / 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid hsl(var(--border) / 0.5);
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            color: hsl(var(--foreground));
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: hsl(var(--primary) / 0.5);
+            box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .badge-secondary {
+            background: hsl(var(--secondary));
+            color: hsl(var(--secondary-foreground));
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-elegant);
+        }
+        
+        /* New animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 5px hsl(var(--primary) / 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px hsl(var(--primary) / 0.8);
+            }
+        }
+        
+        /* Improved typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Accessibility improvements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Focus styles for accessibility */
+        button:focus, a:focus {
+            outline: 2px solid hsl(var(--primary));
+            outline-offset: 2px;
+        }
+        
+        /* Loading animation */
+        .loading-dots {
+            display: inline-flex;
+        }
+        
+        .loading-dots span {
+            animation: loading 1.4s ease-in-out infinite both;
+            background-color: currentColor;
+            border-radius: 50%;
+            display: inline-block;
+            height: 6px;
+            margin: 0 2px;
+            width: 6px;
+        }
+        
+        .loading-dots span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+        
+        .loading-dots span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+        
+        @keyframes loading {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-subtle">
+    <div class="container max-w-6xl mx-auto py-8 px-4">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center mr-3">
+                    <i data-lucide="check-square" class="w-6 h-6 text-white"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gradient-primary">TaskFlow</h1>
+            </div>
+            <div class="flex gap-4">
+                <a href="login.html" class="btn-outline">Log In</a>
+                <a href="register.html" class="btn-primary">
+                    <i data-lucide="rocket" class="w-4 h-4 mr-2"></i>
+                    Get Started
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="text-center mb-16">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-5xl font-bold text-gradient-primary mb-4 animate-fade-in hero-title">Organize Your Life with Ease</h2>
+                <p class="text-xl text-slate-600 mb-8 leading-relaxed">
+                    A task manager app to manage tasks, set priorities, categorize, and track progress. Stay productive and in control of your day.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="register.html" class="btn-primary text-lg px-8 py-3 pulse-glow">
+                        <i data-lucide="rocket" class="w-5 h-5 mr-2"></i>
+                        Start Now - It's Free
+                    </a>
+                    <a href="#features" class="btn-outline text-lg px-8 py-3">
+                        <i data-lucide="info" class="w-5 h-5 mr-2"></i>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Visual -->
+            <div class="mt-16 relative">
+                <div class="card-gradient p-6 rounded-2xl shadow-elegant max-w-4xl mx-auto float-animation">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold">Today's Tasks</h3>
+                        <span class="badge badge-secondary">3 completed</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-3"></i>
+                            <span class="flex-1">Design homepage layout</span>
+                            <span class="badge badge-secondary">High Priority</span>
+                        </div>
+                        <div class="flex items-center p-3 rounded-lg">
+                            <i data-lucide="circle" class="w-5 h-5 text-blue-500 mr-3"></i>
+                            <span class="flex-1">Write project proposal</span>
+                            <span class="badge badge-secondary">Medium Priority</span>
+                        </div>
+                        <div class="flex items-center p-3 rounded-lg">
+                            <i data-lucide="circle" class="w-5 h-5 text-blue-500 mr-3"></i>
+                            <span class="flex-1">Team meeting at 3 PM</span>
+                            <span class="badge badge-secondary">Low Priority</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="card-gradient p-8 rounded-xl shadow-elegant hover-lift animate-fade-in">
+                <div class="w-14 h-14 bg-gradient-primary rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="check-square" class="w-7 h-7 text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Intuitive Task Management</h3>
+                <p class="text-slate-600">Create, edit, and organize tasks with priorities, due dates, and categories. Drag and drop to rearrange your list.</p>
+            </div>
+            <div class="card-gradient p-8 rounded-xl shadow-elegant hover-lift animate-fade-in" style="animation-delay: 100ms">
+                <div class="w-14 h-14 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="filter" class="w-7 h-7 text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Smart Filters & Search</h3>
+                <p class="text-slate-600">Filter by category, priority, or search to find tasks quickly. Save custom filters for repeated use.</p>
+            </div>
+            <div class="card-gradient p-8 rounded-xl shadow-elegant hover-lift animate-fape-in" style="animation-delay: 200ms">
+                <div class="w-14 h-14 bg-gradient-to-r from-green-500 to-teal-500 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="trending-up" class="w-7 h-7 text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Progress Tracking</h3>
+                <p class="text-slate-600">Monitor completed tasks and overall progress with visual stats and productivity insights.</p>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="mb-16">
+            <h3 class="text-3xl font-bold text-center mb-8">Trusted by Thousands</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card-gradient p-6 rounded-lg shadow-elegant">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center text-white font-bold mr-4">JS</div>
+                        <div>
+                            <h4 class="font-semibold">Jane Smith</h4>
+                            <p class="text-sm text-slate-500">Project Manager</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600">"This to-do app has transformed how I manage my team's tasks. The progress tracking is invaluable!"</p>
+                </div>
+                <div class="card-gradient p-6 rounded-lg shadow-elegant">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold mr-4">MJ</div>
+                        <div>
+                            <h4 class="font-semibold">Michael Johnson</h4>
+                            <p class="text-sm text-slate-500">Freelancer</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600">"As a freelancer, staying organized is crucial. This app helps me prioritize and never miss a deadline."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="text-center card-gradient p-12 rounded-2xl shadow-elegant relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-primary"></div>
+            <h3 class="text-3xl font-bold text-gradient-primary mb-4">Ready to Boost Your Productivity?</h3>
+            <p class="text-slate-600 mb-6 text-lg max-w-2xl mx-auto">Join thousands of users who have transformed their task management with our intuitive platform.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="register.html" class="btn-primary text-lg px-8 py-3">
+                    <i data-lucide="plus" class="w-5 h-5 mr-2"></i>
+                    Create Your Free Account
+                </a>
+                <a href="login.html" class="btn-outline text-lg px-8 py-3">
+                    <i data-lucide="log-in" class="w-5 h-5 mr-2"></i>
+                    Sign In
+                </a>
+            </div>
+            <p class="text-sm text-slate-500 mt-4">No credit card required. Free forever plan available.</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 pt-8 border-t border-slate-200 text-center text-slate-500">
+            <p>&copy; 2023 Leo-Desgins. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Add scroll animation for elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            const elementsToAnimate = document.querySelectorAll('.card-gradient');
+            elementsToAnimate.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
